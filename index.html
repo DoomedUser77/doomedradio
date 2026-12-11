@@ -1,144 +1,266 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doomed Radio — Independent Broadcast</title>
-<meta name="theme-color" content="#09090d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Doomed User Channel — Independent radio transmission.">
+<title>Doomed User Channel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --panel: #111013;
+  --red: #b52b42;
+  --red-soft: #70202e;
+  --text: #eee8e9;
+  --muted: #777176;
+  --line: #292126;
+}
+
 * { box-sizing: border-box; }
+
+html { min-height: 100%; background: var(--bg); }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(24px, env(safe-area-inset-top))
+           22px
+           max(22px, env(safe-area-inset-bottom));
   background:
-    radial-gradient(ellipse at 50% 20%, #28202c 0%, #101016 45%, #07070a 100%);
-  color: #eee9ed;
-  font-family: Georgia, "Times New Roman", serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+    radial-gradient(ellipse at 50% 40%, #241016 0%, transparent 48%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  display: grid;
+  place-items: center;
 }
 
-.radio {
+main {
   width: 100%;
-  max-width: 470px;
-  text-align: center;
-  border: 1px solid #493b49;
-  background: rgba(13, 12, 17, .88);
-  padding: 42px 30px;
-  box-shadow: 0 20px 80px #0009;
+  max-width: 410px;
+  margin: auto;
 }
 
-.symbol {
-  color: #b99ab7;
-  font-size: 34px;
-  margin-bottom: 18px;
-}
-
-h1 {
-  font-size: 34px;
-  letter-spacing: 5px;
-  margin: 0;
-  font-weight: normal;
-}
-
-.subtitle {
-  color: #a99ba8;
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-top: 12px;
-  text-transform: uppercase;
-}
-
-.line {
-  width: 55px;
-  height: 1px;
-  background: #80647e;
-  margin: 30px auto;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
 }
 
 .live {
-  color: #c49bbd;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d34a5d;
 }
 
 .dot {
-  display: inline-block;
   width: 7px;
   height: 7px;
-  background: #c47a9e;
+  background: var(--red);
   border-radius: 50%;
-  margin-right: 8px;
+  box-shadow: 0 0 12px #b52b4280;
 }
 
-.track {
-  color: #b9adb9;
-  font-size: 14px;
+.identity {
+  text-align: center;
+  padding: 85px 0 58px;
+}
+
+.symbol {
+  font-family: UnifrakturMaguntia, Georgia, serif;
+  font-size: clamp(64px, 17vw, 82px);
+  line-height: 1.15;
+  color: #eee6e8;
+  letter-spacing: -2px;
+}
+
+.channel {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #a69a9f;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin-top: 17px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #6d656a;
+}
+
+.separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red-soft), transparent);
+  width: 100%;
+}
+
+.player-section {
+  padding: 32px 0 25px;
+  text-align: center;
+}
+
+.frequency {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #c5b9bd;
+  margin-bottom: 8px;
+}
+
+.quality {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
   margin-bottom: 25px;
 }
 
 audio {
+  display: block;
   width: 100%;
-  height: 42px;
-  filter: sepia(15%) saturate(65%);
+  height: 46px;
+  accent-color: var(--red);
 }
 
-.note {
-  color: #756c77;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-top: 28px;
-  line-height: 1.8;
+.status {
+  min-height: 18px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
 }
 
-footer {
-  color: #665c68;
-  font: 10px Arial, sans-serif;
+.bottom {
+  margin-top: 54px;
+  text-align: center;
+  font-size: 9px;
   letter-spacing: 2px;
-  margin-top: 38px;
+  line-height: 2.2;
+  color: #655c61;
+}
+
+.bottom span { color: #a33b4c; }
+
+@media (max-width: 480px) {
+  .identity { padding: 76px 0 48px; }
+  .bottom { margin-top: 42px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot { animation: pulse 2s infinite; }
+  @keyframes pulse {
+    50% { opacity: .4; box-shadow: 0 0 3px #b52b42; }
+  }
 }
 </style>
 </head>
 
 <body>
-<main class="radio">
-  <div class="symbol">☾</div>
+<main>
 
-  <h1>DOOMED RADIO</h1>
-  <div class="subtitle">Independent Broadcast</div>
+  <header class="topbar">
+    <div>DUC / 001</div>
+    <div class="live">
+      <span class="dot"></span>
+      <span>ON AIR</span>
+    </div>
+  </header>
 
-  <div class="line"></div>
+  <section class="identity">
+    <div class="symbol">Doomed</div>
+    <div class="channel">User Channel</div>
+    <div class="subtitle">Independent Radio Transmission</div>
+  </section>
 
-  <div class="live">
-    <span class="dot"></span> ON AIR
-  </div>
+  <div class="separator"></div>
 
-  <div class="track">A different frequency. A different world.</div>
+  <section class="player-section">
+    <div class="frequency">LIVE FREQUENCY</div>
+    <div class="quality">320 KBPS · MP3 STEREO</div>
 
-  <audio id="player" controls preload="none">
-    Seu navegador não suporta reprodução de áudio.
-  </audio>
+    <audio
+      id="player"
+      controls
+      preload="none"
+      playsinline
+    ></audio>
 
-  <div class="note">
-    LIVE TRANSMISSION<br>
-    DOOMED CHANNEL · 320 KBPS
-  </div>
+    <div class="status" id="status">READY TO CONNECT</div>
+  </section>
 
-  <footer>EST. MMXXVI · DOOMED USER</footer>
+  <div class="separator"></div>
+
+  <footer class="bottom">
+    NO RULES · JUST FREQUENCIES<br>
+    <span>DOOMED USER CHANNEL</span>
+  </footer>
+
 </main>
 
 <script>
-// ALTERE SOMENTE ESTE ENDEREÇO QUANDO O TÚNEL MUDAR:
+/* =========================================
+   DOOMED CHANNEL — STREAM CONFIGURATION
+
+   Quando o endereço Cloudflare mudar,
+   altere SOMENTE a linha abaixo.
+========================================= */
+
 const STREAM_URL =
   "https://consistency-hampton-positions-adjustable.trycloudflare.com/stream";
 
-document.getElementById("player").src = STREAM_URL;
+/* ========================================= */
+
+const player = document.getElementById("player");
+const statusText = document.getElementById("status");
+
+player.src = STREAM_URL;
+
+player.addEventListener("playing", () => {
+  statusText.textContent = "CONNECTED · LIVE";
+});
+
+player.addEventListener("waiting", () => {
+  statusText.textContent = "BUFFERING...";
+});
+
+player.addEventListener("pause", () => {
+  statusText.textContent = "TRANSMISSION PAUSED";
+});
+
+player.addEventListener("error", () => {
+  statusText.textContent = "CONNECTION UNAVAILABLE";
+});
+
+/* Lock screen / background media controls */
+
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: "Doomed User Channel",
+    artist: "Independent Radio",
+    album: "Live Transmission"
+  });
+
+  navigator.mediaSession.setActionHandler("play", () => {
+    player.play().catch(() => {});
+  });
+
+  navigator.mediaSession.setActionHandler("pause", () => {
+    player.pause();
+  });
+}
 </script>
+
 </body>
 </html>
