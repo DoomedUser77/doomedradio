@@ -16,7 +16,6 @@
 <style>
 :root {
   color-scheme: dark;
-
   --bg: #090608;
   --panel: #100b0e;
   --panel-light: #171014;
@@ -112,10 +111,8 @@ body {
 main {
   position: relative;
   z-index: 1;
-
   width: 100%;
   max-width: 430px;
-
   margin: auto;
 }
 
@@ -156,10 +153,8 @@ main {
 .dot {
   width: 6px;
   height: 6px;
-
   border-radius: 50%;
   background: var(--red-light);
-
   box-shadow: 0 0 11px #c52c49;
   animation: pulse 2.5s ease-in-out infinite;
 }
@@ -171,23 +166,10 @@ main {
   padding: 70px 0 48px;
 }
 
-.crest {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--gold);
-
-  font-size: 19px;
-  letter-spacing: 8px;
-
-  margin-bottom: 13px;
-  opacity: .8;
-}
-
 .symbol {
   font-family: 'UnifrakturMaguntia', Georgia, serif;
-
   font-size: clamp(76px, 19vw, 104px);
   line-height: .95;
-
   color: #f0e7e9;
   letter-spacing: -2px;
 
@@ -198,25 +180,11 @@ main {
 
 .channel {
   margin-top: 13px;
-
   font-size: 11px;
   font-weight: 400;
-
   letter-spacing: 7px;
   text-transform: uppercase;
-
   color: #c3aeb5;
-}
-
-.subtitle {
-  margin-top: 20px;
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 14px;
-  font-style: italic;
-
-  letter-spacing: 2px;
-  color: #927e85;
 }
 
 /* ORNAMENT */
@@ -262,22 +230,6 @@ main {
   text-align: center;
 }
 
-.frequency {
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: #c4aeb5;
-}
-
-.station-name {
-  margin-top: 9px;
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  letter-spacing: 1px;
-
-  color: var(--text);
-}
-
 .quality {
   margin-top: 8px;
   margin-bottom: 27px;
@@ -311,7 +263,6 @@ audio {
   display: block;
   width: 100%;
   height: 42px;
-
   accent-color: var(--red-light);
 }
 
@@ -337,7 +288,6 @@ audio {
 .connection-indicator {
   width: 5px;
   height: 5px;
-
   background: var(--muted);
   border-radius: 50%;
 }
@@ -374,7 +324,6 @@ audio {
 
   margin: 20px auto 0;
   padding: 13px 25px;
-
   min-height: 44px;
 
   background: linear-gradient(135deg, #721a2c, #a3233c);
@@ -430,7 +379,6 @@ audio {
 
 .footer-symbol {
   display: block;
-
   margin-bottom: 12px;
 
   font-family: 'Cormorant Garamond', serif;
@@ -528,11 +476,8 @@ audio {
   </header>
 
   <section class="identity">
-
     <div class="symbol">Doomed</div>
-
     <div class="channel">User Channel</div>
-
   </section>
 
   <div class="ornament" aria-hidden="true">
@@ -550,7 +495,7 @@ audio {
       <audio
         id="player"
         controls
-        preload="none"
+        preload="auto"
         playsinline
         aria-label="Doomed User Channel radio player">
       </audio>
@@ -602,10 +547,6 @@ audio {
 const STREAM_URL =
   "https://tropical-dock-demonstrated-influences.trycloudflare.com/stream";
 
-/* ==========================================
-   PLAYER
-========================================== */
-
 const player = document.getElementById("player");
 const statusText = document.getElementById("status");
 const connection = document.getElementById("connection");
@@ -613,7 +554,28 @@ const connectButton = document.getElementById("connectButton");
 
 let hasStarted = false;
 
+/* ==========================================
+   AUDIO SESSION
+   SAFARI / iOS 16.4+
+========================================== */
+
+// Tell supported browsers this page is playing music.
+// Other browsers safely ignore this API.
+
+try {
+  if ("audioSession" in navigator) {
+    navigator.audioSession.type = "playback";
+  }
+} catch (error) {
+  // Unsupported audio session configuration.
+}
+
+/* ==========================================
+   AUDIO SOURCE
+========================================== */
+
 player.src = STREAM_URL;
+player.preload = "auto";
 
 /* ==========================================
    STATUS
@@ -628,6 +590,7 @@ function setStatus(message, state = "") {
   if (state) {
     connection.classList.add(state);
   }
+
 }
 
 function showButton(label) {
@@ -664,6 +627,10 @@ async function connectRadio() {
 
       setStatus("TAP TO BEGIN TRANSMISSION");
       showButton("ENTER THE NIGHT");
+
+    } else if (error.name === "AbortError") {
+
+      setStatus("PREPARING TRANSMISSION", "waiting");
 
     } else {
 
@@ -732,9 +699,7 @@ player.addEventListener("stalled", () => {
 player.addEventListener("pause", () => {
 
   if (hasStarted) {
-
     setStatus("TRANSMISSION PAUSED");
-
   }
 
   if ("mediaSession" in navigator) {
@@ -806,21 +771,15 @@ if ("mediaSession" in navigator) {
   try {
 
     navigator.mediaSession.setActionHandler("play", () => {
-
       connectRadio();
-
     });
 
     navigator.mediaSession.setActionHandler("pause", () => {
-
       player.pause();
-
     });
 
     navigator.mediaSession.setActionHandler("stop", () => {
-
       player.pause();
-
     });
 
   } catch (error) {
