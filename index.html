@@ -4,174 +4,524 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
-<meta name="description" content="Doomed User Channel — Independent radio transmission.">
-<title>Doomed User Channel</title>
+<meta name="theme-color" content="#090608">
+<meta name="description" content="Doomed User Channel — A gothic independent radio transmission.">
+<meta name="color-scheme" content="dark">
+
+<title>Doomed User Channel — Nocturnal Radio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
   color-scheme: dark;
-  --bg: #09090b;
-  --panel: #111013;
-  --red: #b52b42;
-  --red-soft: #70202e;
-  --text: #eee8e9;
-  --muted: #777176;
-  --line: #292126;
+
+  --bg: #090608;
+  --panel: #100b0e;
+  --panel-light: #171014;
+  --red: #a51e38;
+  --red-light: #d13b52;
+  --red-dark: #511421;
+  --text: #eee5e8;
+  --muted: #82747b;
+  --line: #302027;
+  --gold: #9b7770;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { min-height: 100%; background: var(--bg); }
+html {
+  min-height: 100%;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
+  min-height: 100vh;
   min-height: 100svh;
-  padding: max(24px, env(safe-area-inset-top))
-           22px
-           max(22px, env(safe-area-inset-bottom));
+
+  padding:
+    max(25px, env(safe-area-inset-top))
+    22px
+    max(24px, env(safe-area-inset-bottom));
+
   background:
-    radial-gradient(ellipse at 50% 40%, #241016 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 27%, #35101b 0%, transparent 39%),
+    radial-gradient(ellipse at 50% 100%, #1c0b11 0%, transparent 45%),
     var(--bg);
+
   color: var(--text);
-  font-family: Inter, sans-serif;
-  display: grid;
-  place-items: center;
+  font-family: 'Inter', sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-x: hidden;
 }
 
+/* ATMOSPHERE */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.moon {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    #8e1d34 0%,
+    #521020 42%,
+    #260b14 68%,
+    transparent 72%
+  );
+
+  opacity: .075;
+  filter: blur(1px);
+}
+
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(90deg, transparent 49.9%, #ffffff05 50%, transparent 50.1%);
+
+  opacity: .3;
+}
+
+/* MAIN */
+
 main {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
-  max-width: 410px;
+  max-width: 430px;
+
   margin: auto;
 }
+
+/* TOP BAR */
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
-  letter-spacing: 2.5px;
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
   color: var(--muted);
+}
+
+.edition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edition-mark {
+  color: var(--red-light);
+  font-size: 13px;
 }
 
 .live {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #d34a5d;
+  gap: 9px;
+
+  color: #d34b61;
+  letter-spacing: 2.5px;
 }
 
 .dot {
-  width: 7px;
-  height: 7px;
-  background: var(--red);
+  width: 6px;
+  height: 6px;
+
   border-radius: 50%;
-  box-shadow: 0 0 12px #b52b4280;
+  background: var(--red-light);
+
+  box-shadow: 0 0 11px #c52c49;
+  animation: pulse 2.5s ease-in-out infinite;
 }
+
+/* IDENTITY */
 
 .identity {
   text-align: center;
-  padding: 85px 0 58px;
+  padding: 70px 0 48px;
+}
+
+.crest {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+
+  font-size: 19px;
+  letter-spacing: 8px;
+
+  margin-bottom: 13px;
+  opacity: .8;
 }
 
 .symbol {
-  font-family: UnifrakturMaguntia, Georgia, serif;
-  font-size: clamp(64px, 17vw, 82px);
-  line-height: 1.15;
-  color: #eee6e8;
+  font-family: 'UnifrakturMaguntia', Georgia, serif;
+
+  font-size: clamp(76px, 19vw, 104px);
+  line-height: .95;
+
+  color: #f0e7e9;
   letter-spacing: -2px;
+
+  text-shadow:
+    0 0 30px #a51e3826,
+    0 4px 25px #000000;
 }
 
 .channel {
-  margin-top: 8px;
+  margin-top: 13px;
+
   font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: #a69a9f;
   font-weight: 400;
+
+  letter-spacing: 7px;
+  text-transform: uppercase;
+
+  color: #c3aeb5;
 }
 
 .subtitle {
-  margin-top: 17px;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #6d656a;
+  margin-top: 20px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-style: italic;
+
+  letter-spacing: 2px;
+  color: #927e85;
 }
 
-.separator {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--red-soft), transparent);
+/* ORNAMENT */
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
   width: 100%;
+  color: var(--red);
+  opacity: .75;
 }
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--red-dark),
+    #a43a50
+  );
+}
+
+.ornament::after {
+  transform: rotate(180deg);
+}
+
+.ornament span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+/* PLAYER */
 
 .player-section {
-  padding: 32px 0 25px;
+  padding: 32px 0 27px;
   text-align: center;
 }
 
 .frequency {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #c5b9bd;
-  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #c4aeb5;
+}
+
+.station-name {
+  margin-top: 9px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+
+  color: var(--text);
 }
 
 .quality {
-  font-size: 9px;
+  margin-top: 8px;
+  margin-bottom: 27px;
+
+  font-size: 8px;
+  letter-spacing: 2.5px;
   color: var(--muted);
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+}
+
+/* NATIVE PLAYER */
+
+.player-frame {
+  width: 100%;
+  padding: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #1b1116,
+    #100b0e
+  );
+
+  border: 1px solid #48202c;
+  border-radius: 4px;
+
+  box-shadow:
+    0 12px 35px #00000055,
+    inset 0 1px 0 #ffffff08;
 }
 
 audio {
   display: block;
   width: 100%;
-  height: 46px;
-  accent-color: var(--red);
+  height: 42px;
+
+  accent-color: var(--red-light);
 }
 
-.status {
-  min-height: 18px;
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
+/* CONNECTION */
 
-.bottom {
-  margin-top: 54px;
-  text-align: center;
+.connection {
+  min-height: 24px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 18px;
+
   font-size: 9px;
   letter-spacing: 2px;
-  line-height: 2.2;
-  color: #655c61;
+
+  color: var(--muted);
+  transition: color .2s ease;
 }
 
-.bottom span { color: #a33b4c; }
+.connection-indicator {
+  width: 5px;
+  height: 5px;
+
+  background: var(--muted);
+  border-radius: 50%;
+}
+
+.connection.connected {
+  color: #c34b60;
+}
+
+.connection.connected .connection-indicator {
+  background: #c34b60;
+  box-shadow: 0 0 9px #c34b60;
+}
+
+.connection.waiting {
+  color: #c4a16e;
+}
+
+.connection.waiting .connection-indicator {
+  background: #c4a16e;
+}
+
+.connection.error {
+  color: #d34b61;
+}
+
+.connection.error .connection-indicator {
+  background: #d34b61;
+}
+
+/* CONNECT BUTTON */
+
+.connect-button {
+  display: none;
+
+  margin: 20px auto 0;
+  padding: 13px 25px;
+
+  min-height: 44px;
+
+  background: linear-gradient(135deg, #721a2c, #a3233c);
+  border: 1px solid #bd4359;
+  border-radius: 3px;
+
+  color: #fff0f2;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow: 0 5px 22px #8f183426;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.connect-button.visible {
+  display: inline-block;
+}
+
+.connect-button:active {
+  transform: scale(.97);
+}
+
+.connect-button:focus-visible {
+  outline: 2px solid #e47a8c;
+  outline-offset: 4px;
+}
+
+/* FOOTER */
+
+.bottom {
+  margin-top: 37px;
+  text-align: center;
+
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  line-height: 2.5;
+
+  color: #75636a;
+}
+
+.bottom span {
+  color: #b03a50;
+}
+
+.footer-symbol {
+  display: block;
+
+  margin-bottom: 12px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+
+  color: #824052;
+  letter-spacing: 5px;
+}
+
+/* SMALL SCREENS */
 
 @media (max-width: 480px) {
-  .identity { padding: 76px 0 48px; }
-  .bottom { margin-top: 42px; }
+  body {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  .identity {
+    padding: 59px 0 39px;
+  }
+
+  .symbol {
+    font-size: clamp(72px, 20vw, 94px);
+  }
+
+  .player-section {
+    padding-top: 28px;
+    padding-bottom: 23px;
+  }
+
+  .bottom {
+    margin-top: 29px;
+  }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .dot { animation: pulse 2s infinite; }
-  @keyframes pulse {
-    50% { opacity: .4; box-shadow: 0 0 3px #b52b42; }
+@media (max-height: 680px) {
+  .identity {
+    padding-top: 30px;
+    padding-bottom: 27px;
+  }
+
+  .symbol {
+    font-size: 72px;
+  }
+
+  .player-section {
+    padding-top: 23px;
+    padding-bottom: 15px;
+  }
+
+  .bottom {
+    margin-top: 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .4;
+    box-shadow: 0 0 3px #c52c49;
   }
 }
 </style>
 </head>
 
 <body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="moon"></div>
+</div>
+
 <main>
 
   <header class="topbar">
-    <div>DUC / 001</div>
+    <div class="edition">
+      <span class="edition-mark">✦</span>
+      <span>DUC / 001</span>
+    </div>
+
     <div class="live">
       <span class="dot"></span>
       <span>ON AIR</span>
@@ -179,86 +529,321 @@ audio {
   </header>
 
   <section class="identity">
+
+    <div class="crest">✧ NOCTURNA ✧</div>
+
     <div class="symbol">Doomed</div>
+
     <div class="channel">User Channel</div>
-    <div class="subtitle">Independent Radio Transmission</div>
+
+    <div class="subtitle">
+      A voice beyond the darkness
+    </div>
+
   </section>
 
-  <div class="separator"></div>
+  <div class="ornament" aria-hidden="true">
+    <span>✦</span>
+  </div>
 
   <section class="player-section">
-    <div class="frequency">LIVE FREQUENCY</div>
-    <div class="quality">320 KBPS · MP3 STEREO</div>
 
-    <audio
-      id="player"
-      controls
-      preload="none"
-      playsinline
-    ></audio>
+    <div class="frequency">NOCTURNAL FREQUENCY</div>
 
-    <div class="status" id="status">READY TO CONNECT</div>
+    <div class="station-name">
+      The night is yours.
+    </div>
+
+    <div class="quality">
+      LIVE TRANSMISSION · 320 KBPS · MP3
+    </div>
+
+    <div class="player-frame">
+
+      <audio
+        id="player"
+        controls
+        preload="none"
+        playsinline
+        aria-label="Doomed User Channel radio player">
+      </audio>
+
+    </div>
+
+    <div class="connection" id="connection" role="status" aria-live="polite">
+      <span class="connection-indicator"></span>
+      <span id="status">PREPARING TRANSMISSION</span>
+    </div>
+
+    <button
+      class="connect-button"
+      id="connectButton"
+      type="button">
+      ENTER THE NIGHT
+    </button>
+
   </section>
 
-  <div class="separator"></div>
+  <div class="ornament" aria-hidden="true">
+    <span>✧</span>
+  </div>
 
   <footer class="bottom">
-    NO RULES · JUST FREQUENCIES<br>
+
+    <span class="footer-symbol">☾</span>
+
+    NO RULES · NO DAYLIGHT · JUST FREQUENCIES
+
+    <br>
+
     <span>DOOMED USER CHANNEL</span>
+
+    <br>
+
+    EST. IN THE DARKNESS
+
   </footer>
 
 </main>
 
 <script>
-/* =========================================
-   DOOMED CHANNEL — STREAM CONFIGURATION
+/* ==========================================
+   DOOMED USER CHANNEL
+   STREAM CONFIGURATION
+========================================== */
 
-   Quando o endereço Cloudflare mudar,
-   altere SOMENTE a linha abaixo.
-========================================= */
+const STREAM_URL =
+  "https://tropical-dock-demonstrated-influences.trycloudflare.com/stream";
 
-const STREAM_URL = "https://tropical-dock-demonstrated-influences.trycloudflare.com/stream";
-
-/* ========================================= */
+/* ==========================================
+   PLAYER
+========================================== */
 
 const player = document.getElementById("player");
 const statusText = document.getElementById("status");
+const connection = document.getElementById("connection");
+const connectButton = document.getElementById("connectButton");
+
+let hasStarted = false;
 
 player.src = STREAM_URL;
 
+/* ==========================================
+   STATUS
+========================================== */
+
+function setStatus(message, state = "") {
+
+  statusText.textContent = message;
+
+  connection.className = "connection";
+
+  if (state) {
+    connection.classList.add(state);
+  }
+}
+
+function showButton(label) {
+
+  connectButton.textContent = label;
+  connectButton.classList.add("visible");
+
+}
+
+function hideButton() {
+
+  connectButton.classList.remove("visible");
+
+}
+
+/* ==========================================
+   CONNECT
+========================================== */
+
+async function connectRadio() {
+
+  setStatus("CONNECTING TO THE NIGHT", "waiting");
+  hideButton();
+
+  try {
+
+    await player.play();
+
+    hasStarted = true;
+
+  } catch (error) {
+
+    if (error.name === "NotAllowedError") {
+
+      setStatus("TAP TO BEGIN TRANSMISSION");
+      showButton("ENTER THE NIGHT");
+
+    } else {
+
+      setStatus("CONNECTION UNAVAILABLE", "error");
+      showButton("RECONNECT");
+
+    }
+
+  }
+
+}
+
+/* ==========================================
+   AUTOPLAY ATTEMPT
+========================================== */
+
+// Browsers may block automatic audio playback.
+// If blocked, the visitor can start it manually.
+
+connectRadio();
+
+/* ==========================================
+   MANUAL CONNECTION
+========================================== */
+
+connectButton.addEventListener("click", () => {
+
+  if (player.error) {
+    player.load();
+  }
+
+  connectRadio();
+
+});
+
+/* ==========================================
+   PLAYER EVENTS
+========================================== */
+
 player.addEventListener("playing", () => {
-  statusText.textContent = "CONNECTED · LIVE";
+
+  hasStarted = true;
+
+  setStatus("CONNECTED · LIVE", "connected");
+
+  hideButton();
+
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = "playing";
+  }
+
 });
 
 player.addEventListener("waiting", () => {
-  statusText.textContent = "BUFFERING...";
+
+  setStatus("BUFFERING TRANSMISSION", "waiting");
+
+});
+
+player.addEventListener("stalled", () => {
+
+  setStatus("STREAM INTERRUPTED · WAITING", "waiting");
+
 });
 
 player.addEventListener("pause", () => {
-  statusText.textContent = "TRANSMISSION PAUSED";
+
+  if (hasStarted) {
+
+    setStatus("TRANSMISSION PAUSED");
+
+  }
+
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = "paused";
+  }
+
 });
 
 player.addEventListener("error", () => {
-  statusText.textContent = "CONNECTION UNAVAILABLE";
+
+  setStatus("TRANSMISSION LOST", "error");
+
+  showButton("RECONNECT");
+
 });
 
-/* Lock screen / background media controls */
+player.addEventListener("ended", () => {
+
+  setStatus("TRANSMISSION ENDED", "error");
+
+  showButton("RECONNECT");
+
+});
+
+/* ==========================================
+   NETWORK
+========================================== */
+
+window.addEventListener("offline", () => {
+
+  setStatus("NETWORK DISCONNECTED", "error");
+
+  showButton("RECONNECT");
+
+});
+
+window.addEventListener("online", () => {
+
+  if (player.error || player.paused) {
+
+    setStatus("NETWORK RESTORED · READY");
+
+    showButton("RECONNECT");
+
+  }
+
+});
+
+/* ==========================================
+   MEDIA SESSION
+   LOCK SCREEN / BACKGROUND CONTROLS
+========================================== */
 
 if ("mediaSession" in navigator) {
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: "Doomed User Channel",
-    artist: "Independent Radio",
-    album: "Live Transmission"
-  });
 
-  navigator.mediaSession.setActionHandler("play", () => {
-    player.play().catch(() => {});
-  });
+  if ("MediaMetadata" in window) {
 
-  navigator.mediaSession.setActionHandler("pause", () => {
-    player.pause();
-  });
+    navigator.mediaSession.metadata =
+      new MediaMetadata({
+
+        title: "Doomed User Channel",
+        artist: "Independent Radio",
+        album: "Nocturnal Transmission"
+
+      });
+
+  }
+
+  try {
+
+    navigator.mediaSession.setActionHandler("play", () => {
+
+      connectRadio();
+
+    });
+
+    navigator.mediaSession.setActionHandler("pause", () => {
+
+      player.pause();
+
+    });
+
+    navigator.mediaSession.setActionHandler("stop", () => {
+
+      player.pause();
+
+    });
+
+  } catch (error) {
+
+    // Unsupported media actions are safely ignored.
+
+  }
+
 }
+
 </script>
 
 </body>
